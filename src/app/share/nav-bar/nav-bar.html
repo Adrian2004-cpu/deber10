@@ -1,0 +1,81 @@
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50">
+  <div class="bg-sky-100 rounded-2xl shadow-lg border border-sky-200 px-6">
+
+    <div class="flex h-16 items-center justify-between">
+
+      <!-- Logo -->
+      <div class="w-11 h-11 rounded-xl bg-sky-200 
+            flex items-center justify-center shadow">
+  <span class="text-sky-700 text-2xl">🐶</span>
+</div>
+
+        <span class="text-xl font-extrabold text-sky-900">
+          Veterinaria
+          <span class="text-sky-600">Andy</span>
+        </span>
+
+
+        <!-- Desktop menu -->
+        <div class="hidden md:flex items-center gap-3">
+
+          <a routerLink="/home" routerLinkActive="bg-sky-500 text-white" [routerLinkActiveOptions]="{ exact: true }"
+            class="px-4 py-2 rounded-full text-sm font-semibold 
+                  text-sky-800 hover:bg-sky-200 transition">
+            Inicio
+          </a>
+
+          <a routerLink="/mascotas" routerLinkActive="bg-sky-500 text-white" class="px-4 py-2 rounded-full text-sm font-semibold 
+                  text-sky-800 hover:bg-sky-200 transition">
+            Mascotas
+          </a>
+
+          <a routerLink="/consulta" routerLinkActive="bg-sky-500 text-white" class="px-4 py-2 rounded-full text-sm font-semibold 
+                  text-sky-800 hover:bg-sky-200 transition">
+            Consultas
+          </a>
+
+          <a routerLink="/registros" routerLinkActive="bg-sky-500 text-white" class="px-4 py-2 rounded-full text-sm font-semibold 
+                  text-sky-800 hover:bg-sky-200 transition">
+            Registros
+          </a>
+
+          <a routerLink="/acerca" routerLinkActive="bg-sky-500 text-white" class="px-4 py-2 rounded-full text-sm font-semibold 
+                  text-sky-800 hover:bg-sky-200 transition">
+            Nosotros
+          </a>
+
+        </div>
+
+        <!-- CTA -->
+        <a routerLink="/consulta" class="hidden md:inline-flex px-5 py-2 rounded-full 
+                bg-sky-500 hover:bg-sky-400 text-sm font-bold text-white transition shadow">
+          Agendar cita
+        </a>
+
+        <!-- Mobile -->
+        <button (click)="toggleMenu()" class="md:hidden p-2 rounded-lg text-sky-900 hover:bg-sky-200 transition">
+          ☰
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div *ngIf="isMenuOpen" class="md:hidden pb-4 mt-4 border-t border-sky-200 pt-4 space-y-2">
+        <a routerLink="/home" (click)="toggleMenu()"
+          class="block px-4 py-2 rounded-lg text-sky-900 hover:bg-sky-200">Inicio</a>
+        <a routerLink="/mascotas" (click)="toggleMenu()"
+          class="block px-4 py-2 rounded-lg text-sky-900 hover:bg-sky-200">Mascotas</a>
+        <a routerLink="/consulta" (click)="toggleMenu()"
+          class="block px-4 py-2 rounded-lg text-sky-900 hover:bg-sky-200">Consultas</a>
+        <a routerLink="/registros" (click)="toggleMenu()"
+          class="block px-4 py-2 rounded-lg text-sky-900 hover:bg-sky-200">Registros</a>
+        <a routerLink="/acerca" (click)="toggleMenu()"
+          class="block px-4 py-2 rounded-lg text-sky-900 hover:bg-sky-200">Nosotros</a>
+
+        <a routerLink="/consulta" (click)="toggleMenu()" class="block text-center mt-3 px-4 py-3 rounded-xl 
+                bg-sky-500 text-white font-bold shadow">
+          Agendar cita
+        </a>
+      </div>
+
+    </div>
+</nav>
